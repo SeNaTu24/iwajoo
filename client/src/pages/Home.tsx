@@ -1,45 +1,27 @@
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ProgramsSection from "@/components/ProgramsSection";
-import CommunityEventsSection from "@/components/CommunityEventsSection";
-// import OpportunitiesSection from "@/components/OpportunitiesSection";
-import ImpactSection from "@/components/ImpactSection";
-import ResourcesSection from "@/components/ResourcesSection";
-import NewsletterSection from "@/components/NewsletterSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import ChatWidget from "@/components/ChatWidget";
+import { HomePurpose } from "@/components/home/HomePurpose";
+import { HomePillars } from "@/components/home/HomePillars";
+import { HomeStage } from "@/components/home/HomeStage";
+import { HomeParticipation } from "@/components/home/HomeParticipation";
 
+/**
+ * Page rhythm, by surface:
+ *
+ *   hero        light ground
+ *   pillars     light ground + one raised reading surface
+ *   stage       a single dark act carrying the recording and the writing
+ *   volunteer   light ground, plain directory
+ *   footer      dark close
+ *
+ * The tonal change is an act break, not zebra striping — it happens twice on the
+ * whole page and both times it means "here is the evidence".
+ */
 export default function Home() {
-    return (
-        <div className="min-h-screen">
-            <Header />
-            <main>
-                <HeroSection />
-                <div id="about">
-                    <AboutSection />
-                </div>
-                <div id="initiatives">
-                    <ProgramsSection />
-                    <CommunityEventsSection />
-                </div>
-                {/* <div id="gallery">
-                    <ImpactSection />
-                </div> */}
-                {/* <div id="careers">
-                    <OpportunitiesSection />
-                </div> */}
-                <div id="resources">
-                    <ResourcesSection />
-                </div>
-                <NewsletterSection />
-                <div id="contact">
-                    <ContactSection />
-                </div>
-            </main>
-            <Footer />
-            <ChatWidget />
-        </div>
-    );
+  return (
+    <>
+      <HomePurpose />
+      <HomePillars />
+      <HomeStage />
+      <HomeParticipation />
+    </>
+  );
 }

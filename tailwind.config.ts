@@ -1,21 +1,41 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
+import typography from "@tailwindcss/typography";
 
 export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      // One coherent ladder off --radius (0.75rem).
+      // sm 8px · md 10px (buttons/inputs) · lg 12px · xl 16px (media) · 3xl 24px
       borderRadius: {
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        sm: ".1875rem", /* 3px */
+        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 2px)",
+        lg: "var(--radius)",
+        xl: "calc(var(--radius) + 4px)",
+        "2xl": "calc(var(--radius) + 8px)",
+        "3xl": "calc(var(--radius) + 12px)",
       },
       colors: {
-        // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
+        sunken: "hsl(var(--surface-sunken) / <alpha-value>)",
+        footer: {
+          DEFAULT: "hsl(var(--footer) / <alpha-value>)",
+          foreground: "hsl(var(--footer-foreground) / <alpha-value>)",
+          muted: "hsl(var(--footer-muted) / <alpha-value>)",
+          border: "hsl(var(--footer-border) / <alpha-value>)",
+        },
+        stage: {
+          DEFAULT: "hsl(var(--stage) / <alpha-value>)",
+          foreground: "hsl(var(--stage-foreground) / <alpha-value>)",
+          muted: "hsl(var(--stage-muted) / <alpha-value>)",
+          border: "hsl(var(--stage-border) / <alpha-value>)",
+          primary: "hsl(var(--stage-primary) / <alpha-value>)",
+        },
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",
           foreground: "hsl(var(--card-foreground) / <alpha-value>)",
@@ -68,12 +88,7 @@ export default {
         "sidebar-primary": {
           DEFAULT: "hsl(var(--sidebar-primary) / <alpha-value>)",
           foreground: "hsl(var(--sidebar-primary-foreground) / <alpha-value>)",
-          border: "var(--sidebar-primary-border)",
-        },
-        "sidebar-accent": {
-          DEFAULT: "hsl(var(--sidebar-accent) / <alpha-value>)",
-          foreground: "hsl(var(--sidebar-accent-foreground) / <alpha-value>)",
-          border: "var(--sidebar-accent-border)"
+          border: "var(--primary-border)",
         },
         status: {
           online: "rgb(34 197 94)",
@@ -84,8 +99,26 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+      },
+      maxWidth: {
+        wide: "var(--content-wide)",
+        default: "var(--content-default)",
+        narrow: "var(--content-narrow)",
+        measure: "var(--measure)",
+        "measure-narrow": "var(--measure-narrow)",
+      },
+      boxShadow: {
+        "2xs": "var(--shadow-2xs)",
+        xs: "var(--shadow-xs)",
+        sm: "var(--shadow-sm)",
+        DEFAULT: "var(--shadow)",
+        md: "var(--shadow-md)",
+        lg: "var(--shadow-lg)",
+        xl: "var(--shadow-xl)",
+        "2xl": "var(--shadow-2xl)",
       },
       keyframes: {
         "accordion-down": {
@@ -103,5 +136,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [tailwindcssAnimate, typography],
 } satisfies Config;

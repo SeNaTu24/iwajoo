@@ -1,21 +1,34 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+
+import { PageContainer } from "@/components/layout/PageContainer";
+import { Section } from "@/components/layout/Section";
+import { H1, P } from "@/components/typography";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <Section tier="act" className="pt-24 md:pt-32">
+      <PageContainer>
+        <H1>404 Page Not Found</H1>
+        <P className="mt-4 max-w-measure text-muted-foreground">
+          That page does not exist. These sections do:
+        </P>
+        <ul className="mt-8 grid gap-x-12 sm:grid-cols-3">
+          {[
+            { label: "Home", href: "/" },
+            { label: "Programs", href: "/programs" },
+            { label: "Blog", href: "/blog" },
+          ].map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="flex min-h-[52px] items-center border-b border-border text-base transition-colors hover:text-primary"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </PageContainer>
+    </Section>
   );
 }

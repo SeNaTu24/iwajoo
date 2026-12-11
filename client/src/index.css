@@ -2,306 +2,507 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE */
+/* ==========================================================================
+   iwájóó design tokens
+   Single canonical layer. Components must never use raw hex values or
+   Tailwind's slate and gray scales. Every colour comes from here.
+   ========================================================================== */
+
 :root {
-  /* Visual tokens for Iwajoo — white / blue / black palette */
-  --button-outline: rgba(0, 0, 0, .10);
-  --badge-outline: rgba(0, 0, 0, .05);
+  /* Ground and text */
+  --background: 210 24% 98%;
+  --foreground: 220 18% 9%;
 
-  --opaque-button-border-intensity: -8;
-  /* In terms of percentages */
-
-  --elevate-1: rgba(0, 0, 0, .03);
-  --elevate-2: rgba(0, 0, 0, .08);
-
-  /* Core colours */
-  --background: 0 0% 100%;
-  /* white */
-  --foreground: 220 10% 8%;
-  /* near-black for text */
-  --border: 220 8% 92%;
-
-  /* Cards / surfaces */
+  /* Surfaces */
   --card: 0 0% 100%;
-  --card-foreground: 220 12% 10%;
-  --card-border: 220 8% 90%;
+  --card-foreground: 220 18% 9%;
+  --card-border: 216 18% 90%;
 
-  /* Sidebar (if used) */
-  --sidebar: 220 6% 98%;
-  --sidebar-foreground: 220 12% 10%;
-  --sidebar-border: 220 8% 92%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 18% 9%;
+  --popover-border: 216 18% 88%;
 
-  /* Primary brand blue and accents */
-  --primary: 214 100% 42%;
-  /* vivid Iwajoo blue */
-  --primary-foreground: 220 5% 98%;
-  --accent: 215 90% 28%;
-  /* darker blue accent */
-  --accent-foreground: 0 0% 100%;
+  /* Used only for the newsletter strip — never to stripe whole sections */
+  --surface-sunken: 214 20% 96%;
 
-  --secondary: 220 14% 96%;
-  --secondary-foreground: 220 10% 30%;
+  /* Footer band. Deliberately darker than the page in both themes so the page
+     has a clear ending. */
+  --footer: 222 34% 8%;
+  --footer-foreground: 210 22% 97%;
+  --footer-muted: 216 14% 64%;
+  --footer-border: 220 16% 19%;
 
-  --muted: 220 10% 96%;
-  --muted-foreground: 220 10% 45%;
+  /* "Stage" band: the one deliberate tonal change mid-page, carrying the event
+     and the writing as a single act. In light mode it is a dark field; in dark
+     mode it lifts just above the page so the act still reads as a change. */
+  --stage: 222 32% 10%;
+  --stage-foreground: 210 22% 97%;
+  --stage-muted: 216 14% 66%;
+  --stage-border: 220 16% 22%;
+  --stage-primary: 213 90% 68%;
 
-  --destructive: 0 84% 50%;
+  /* Blue is semantic: it marks the single primary action of a view and the
+     pillar/entry currently being read. Never decoration. */
+  --primary: 214 95% 38%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(214 95% 30%);
+
+  --accent: 214 92% 95%;
+  --accent-foreground: 214 95% 30%;
+  --accent-border: hsl(214 90% 88%);
+
+  --secondary: 214 20% 95%;
+  --secondary-foreground: 220 16% 22%;
+  --secondary-border: hsl(216 16% 88%);
+
+  --muted: 214 22% 96%;
+  --muted-foreground: 218 12% 40%;
+  --muted-border: hsl(216 16% 90%);
+
+  --destructive: 0 72% 46%;
   --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 72% 38%);
 
-  --input: 220 10% 95%;
-  --ring: 214 100% 42%;
+  --border: 216 18% 89%;
+  --input: 216 18% 88%;
+  --ring: 214 95% 45%;
+  --button-outline: hsl(216 18% 86%);
+  --badge-outline: hsl(216 18% 88%);
+  --opaque-button-border-intensity: -8;
 
-  --chart-1: 214 100% 42%;
+  /* Charts (kept so existing primitives compile) */
+  --chart-1: 214 95% 38%;
   --chart-2: 215 90% 30%;
   --chart-3: 142 76% 40%;
   --chart-4: 38 92% 45%;
   --chart-5: 200 80% 45%;
 
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Sidebar (kept so existing primitives compile) */
+  --sidebar: 214 22% 97%;
+  --sidebar-foreground: 220 16% 12%;
+  --sidebar-border: 216 18% 90%;
+  --sidebar-primary: 214 95% 38%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 214 92% 95%;
+  --sidebar-accent-foreground: 214 95% 30%;
+  --sidebar-ring: 214 95% 45%;
+
+  /* Type */
+  --font-display: "Plus Jakarta Sans", var(--font-sans);
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: 'JetBrains Mono', Menlo, monospace;
-  --radius: .5rem;
-  /* 8px */
+  --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  --shadow-2xs: 0px 1px 2px 0px hsl(220 10% 8% / 0.04);
-  --shadow-xs: 0px 1px 3px 0px hsl(220 10% 8% / 0.06);
-  --shadow-sm: 0px 2px 4px 0px hsl(220 10% 8% / 0.07), 0px 1px 2px -1px hsl(220 10% 8% / 0.04);
-  --shadow: 0px 6px 16px 0px hsl(220 10% 8% / 0.08), 0px 2px 6px -2px hsl(220 10% 8% / 0.05);
-  --shadow-md: 0px 8px 24px 0px hsl(220 10% 8% / 0.09);
+  /* Shape */
+  --radius: 0.75rem;
 
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
+  /* Elevation */
+  --shadow-2xs: 0px 1px 2px 0px hsl(220 18% 9% / 0.04);
+  --shadow-xs: 0px 1px 3px 0px hsl(220 18% 9% / 0.06);
+  --shadow-sm: 0px 2px 6px 0px hsl(220 18% 9% / 0.06),
+    0px 1px 2px -1px hsl(220 18% 9% / 0.04);
+  --shadow: 0px 6px 16px 0px hsl(220 18% 9% / 0.07),
+    0px 2px 6px -2px hsl(220 18% 9% / 0.04);
+  --shadow-md: 0px 10px 28px 0px hsl(220 18% 9% / 0.09);
+  --shadow-lg: 0px 18px 44px 0px hsl(220 18% 9% / 0.11);
+  --shadow-xl: 0px 28px 64px 0px hsl(220 18% 9% / 0.13);
+  --shadow-2xl: 0px 40px 90px 0px hsl(220 18% 9% / 0.16);
 
-  /* Fallbacks / computed borders */
-  --sidebar-primary-border: hsl(var(--primary));
-  --sidebar-accent-border: hsl(var(--accent));
-  --primary-border: hsl(var(--primary));
-  --secondary-border: hsl(var(--secondary));
-  --muted-border: hsl(var(--muted));
-  --accent-border: hsl(var(--accent));
-  --destructive-border: hsl(var(--destructive));
+  --elevate-1: hsl(220 18% 9% / 0.03);
+  --elevate-2: hsl(220 18% 9% / 0.07);
+
+  /* Layout.
+     Page content and the site chrome share one width so the logo, the nav and
+     the first column all sit on the same line. 84rem keeps the gutters honest
+     on a 1440-1550 desktop without letting text lines run too long — reading
+     width is capped separately by --measure. */
+  --content-wide: 84rem;
+  --content-default: 84rem;
+  --content-narrow: 52rem;
+  --measure: 68ch;
+  --measure-narrow: 54ch;
+  --header-h: 4rem;
 }
 
 .dark {
-  --button-outline: rgba(255, 255, 255, .10);
-  --badge-outline: rgba(255, 255, 255, .05);
+  --background: 220 16% 8%;
+  --foreground: 210 20% 96%;
 
+  --card: 220 15% 11%;
+  --card-foreground: 210 20% 96%;
+  --card-border: 220 12% 18%;
+
+  --popover: 220 15% 12%;
+  --popover-foreground: 210 20% 96%;
+  --popover-border: 220 12% 22%;
+
+  --surface-sunken: 220 14% 11%;
+
+  --footer: 220 20% 5%;
+  --footer-foreground: 210 22% 97%;
+  --footer-muted: 216 14% 60%;
+  --footer-border: 220 14% 15%;
+
+  --stage: 220 16% 14%;
+  --stage-foreground: 210 22% 97%;
+  --stage-muted: 216 14% 64%;
+  --stage-border: 220 13% 22%;
+  --stage-primary: 212 92% 72%;
+
+  --primary: 212 92% 62%;
+  --primary-foreground: 220 16% 8%;
+  --primary-border: hsl(212 92% 70%);
+
+  --accent: 214 60% 18%;
+  --accent-foreground: 212 92% 78%;
+  --accent-border: hsl(214 60% 26%);
+
+  --secondary: 220 13% 18%;
+  --secondary-foreground: 210 18% 92%;
+  --secondary-border: hsl(220 12% 26%);
+
+  --muted: 220 13% 16%;
+  --muted-foreground: 215 14% 66%;
+  --muted-border: hsl(220 12% 22%);
+
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 72% 62%);
+
+  --border: 220 12% 20%;
+  --input: 220 12% 24%;
+  --ring: 212 92% 62%;
+  --button-outline: hsl(220 12% 28%);
+  --badge-outline: hsl(220 12% 26%);
   --opaque-button-border-intensity: 9;
-  /* In terms of percentages */
 
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255, 255, 255, .04);
-  --elevate-2: rgba(255, 255, 255, .09);
-
-  --background: 220 8% 8%;
-
-  --foreground: 220 5% 98%;
-
-  --border: 220 8% 18%;
-
-  --card: 220 10% 12%;
-
-  --card-foreground: 220 5% 96%;
-
-  --card-border: 220 8% 20%;
-
-  --sidebar: 220 12% 16%;
-
-  --sidebar-foreground: 220 5% 96%;
-
-  --sidebar-border: 220 8% 24%;
-
-  --sidebar-primary: 217 91% 60%;
-
-  --sidebar-primary-foreground: 220 5% 98%;
-
-  --sidebar-accent: 220 15% 22%;
-
-  --sidebar-accent-foreground: 220 5% 92%;
-
-  --sidebar-ring: 217 91% 60%;
-
-  --popover: 220 12% 20%;
-
-  --popover-foreground: 220 5% 96%;
-
-  --popover-border: 220 8% 28%;
-
-  --primary: 217 91% 60%;
-
-  --primary-foreground: 220 5% 98%;
-
-  --secondary: 220 15% 24%;
-
-  --secondary-foreground: 220 5% 94%;
-
-  --muted: 220 15% 22%;
-
-  --muted-foreground: 220 9% 65%;
-
-  --accent: 280 70% 65%;
-
-  --accent-foreground: 220 5% 98%;
-
-  --destructive: 0 84% 50%;
-
-  --destructive-foreground: 0 5% 98%;
-
-  --input: 220 10% 32%;
-  --ring: 217 91% 60%;
-  --chart-1: 217 91% 65%;
-  --chart-2: 280 70% 65%;
+  --chart-1: 212 92% 66%;
+  --chart-2: 217 80% 60%;
   --chart-3: 142 76% 55%;
   --chart-4: 38 92% 60%;
   --chart-5: 200 80% 60%;
 
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.15);
-  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.20);
-  --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.18), 0px 1px 2px -1px hsl(0 0% 0% / 0.12);
-  --shadow: 0px 4px 6px 0px hsl(0 0% 0% / 0.22), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
-  --shadow-md: 0px 6px 12px 0px hsl(0 0% 0% / 0.25), 0px 2px 6px -2px hsl(0 0% 0% / 0.18);
-  --shadow-lg: 0px 10px 20px 0px hsl(0 0% 0% / 0.30), 0px 4px 8px -2px hsl(0 0% 0% / 0.20);
-  --shadow-xl: 0px 20px 30px 0px hsl(0 0% 0% / 0.35), 0px 8px 12px -4px hsl(0 0% 0% / 0.25);
-  --shadow-2xl: 0px 30px 50px 0px hsl(0 0% 0% / 0.40);
+  --sidebar: 220 14% 11%;
+  --sidebar-foreground: 210 20% 96%;
+  --sidebar-border: 220 12% 20%;
+  --sidebar-primary: 212 92% 62%;
+  --sidebar-primary-foreground: 220 16% 8%;
+  --sidebar-accent: 214 60% 18%;
+  --sidebar-accent-foreground: 212 92% 78%;
+  --sidebar-ring: 212 92% 62%;
 
-  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
-  --sidebar-primary-border: hsl(var(--sidebar-primary));
-  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.25);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.3);
+  --shadow-sm: 0px 2px 6px 0px hsl(0 0% 0% / 0.3),
+    0px 1px 2px -1px hsl(0 0% 0% / 0.25);
+  --shadow: 0px 6px 16px 0px hsl(0 0% 0% / 0.35),
+    0px 2px 6px -2px hsl(0 0% 0% / 0.25);
+  --shadow-md: 0px 10px 28px 0px hsl(0 0% 0% / 0.4);
+  --shadow-lg: 0px 18px 44px 0px hsl(0 0% 0% / 0.45);
+  --shadow-xl: 0px 28px 64px 0px hsl(0 0% 0% / 0.5);
+  --shadow-2xl: 0px 40px 90px 0px hsl(0 0% 0% / 0.55);
 
-  --sidebar-accent-border: hsl(var(--sidebar-accent));
-  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --elevate-1: hsl(210 20% 96% / 0.04);
+  --elevate-2: hsl(210 20% 96% / 0.09);
+}
 
-  --primary-border: hsl(var(--primary));
-  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  --secondary-border: hsl(var(--secondary));
-  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  --muted-border: hsl(var(--muted));
-  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  --accent-border: hsl(var(--accent));
-  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  --destructive-border: hsl(var(--destructive));
-  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+@media (min-width: 768px) {
+  :root {
+    --header-h: 5rem;
+  }
 }
 
 @layer base {
   * {
     @apply border-border;
-  }
-
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    overflow-x: hidden; /* Prevent horizontal scroll */
-  }
-
-  /* Prevent mobile bleeding */
-  html {
-    overflow-x: hidden;
-  }
-
-  /* Ensure all containers respect viewport width */
-  * {
     box-sizing: border-box;
   }
 
-  /* Blog-specific mobile fixes */
-  .prose {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+  html {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
 
-  .prose img {
-    max-width: 100%;
-    height: auto;
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: hidden;
   }
 
-  /* Prevent cards from overflowing on mobile */
-  .grid > * {
-    min-width: 0;
+  /* Headings default to the display family, but every size comes from the
+     .type-* scale in the components layer. No blanket sizing here. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
   }
 
-  /* Hide text area in background image on mobile */
-  @media (max-width: 640px) {
-    .hero-bg {
-      background-position: 70% center !important;
-      transform: scale(1.2) !important;
-    }
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* An invalid field should read as an error even while focused, instead of
+     keeping the neutral blue ring. */
+  [aria-invalid="true"] {
+    border-color: hsl(var(--destructive) / 0.6);
+  }
+
+  [aria-invalid="true"]:focus-visible {
+    outline-color: hsl(var(--destructive));
   }
 }
 
-/**
- * Using the elevate system.
- * Automatic contrast adjustment.
- *
- * <element className="hover-elevate" />
- * <element className="active-elevate-2" />
- *
- * // Using the tailwind utility when a data attribute is "on"
- * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
- * // Or manually controlling the toggle state
- * <element className="toggle-elevate toggle-elevated" />
- *
- * Elevation systems have to handle many states.
- * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
- * - toggled or not
- * - focused or not (this is not handled with these utilities)
- *
- * Even without handling focused or not, this is six possible combinations that
- * need to be distinguished from eachother visually.
- */
+@layer components {
+  /* ---------- Type scale ---------- */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .type-h1 {
+    font-family: var(--font-display);
+    font-size: 2.125rem;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .type-h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .type-h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.28;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .type-h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .type-lead {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  .type-body {
+    font-size: 1rem;
+    line-height: 1.625;
+    font-weight: 400;
+  }
+
+  .type-small {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .type-caption {
+    font-size: 0.78125rem;
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .type-display {
+      font-size: 5.5rem;
+      line-height: 0.98;
+    }
+
+    .type-h1 {
+      font-size: 3.5rem;
+      line-height: 1.05;
+    }
+
+    .type-h2 {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .type-h3 {
+      font-size: 1.625rem;
+      line-height: 1.3;
+    }
+
+    .type-h4 {
+      font-size: 1.25rem;
+    }
+
+    .type-lead {
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .type-body {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .type-display {
+      font-size: 6.5rem;
+    }
+  }
+
+  /* ---------- Section rhythm ----------
+     Two tiers of spacing so grouping is legible: tight between related
+     blocks, act at real breaks. Deliberately not one uniform py-24. */
+  .section-strip {
+    padding-block: 2rem;
+  }
+
+  .section-tight {
+    padding-block: 2.5rem;
+  }
+
+  .section-standard {
+    padding-block: 3.5rem;
+  }
+
+  .section-act {
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-strip {
+      padding-block: 5rem;
+    }
+
+    .section-tight {
+      padding-block: 4.5rem;
+    }
+
+    .section-standard {
+      padding-block: 7rem;
+    }
+
+    .section-act {
+      padding-block: 9rem;
+    }
+  }
+
+  /* ---------- Article prose ----------
+     Repoint the typography plugin at the token layer so article bodies are
+     theme-aware, and pull the scale under the page H1. */
+  .prose {
+    --tw-prose-body: hsl(var(--foreground) / 0.9);
+    --tw-prose-headings: hsl(var(--foreground));
+    --tw-prose-lead: hsl(var(--muted-foreground));
+    --tw-prose-links: hsl(var(--primary));
+    --tw-prose-bold: hsl(var(--foreground));
+    --tw-prose-counters: hsl(var(--muted-foreground));
+    --tw-prose-bullets: hsl(var(--muted-foreground));
+    --tw-prose-hr: hsl(var(--border));
+    --tw-prose-quotes: hsl(var(--foreground));
+    --tw-prose-quote-borders: hsl(var(--border));
+    --tw-prose-captions: hsl(var(--muted-foreground));
+    --tw-prose-th-borders: hsl(var(--border));
+    --tw-prose-td-borders: hsl(var(--border));
+    max-width: var(--measure);
+  }
+
+  .prose :where(h2) {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-top: 2.5em;
+    margin-bottom: 0.6em;
+  }
+
+  .prose :where(h3) {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+  }
+
+  .prose :where(p, li) {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .prose :where(ul) {
+    padding-left: 1.25em;
+  }
+
+  .prose :where(a) {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+}
+
 @layer utilities {
-
-  /* Hide ugly search cancel button in Chrome until we can style it properly */
-  input[type="search"]::-webkit-search-cancel-button {
-    @apply hidden;
+  /* Horizontal scroll rows that should not show a scrollbar (pillar/index bars) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  /* Placeholder styling for contentEditable div */
-  [contenteditable][data-placeholder]:empty::before {
-    content: attr(data-placeholder);
-    color: hsl(var(--muted-foreground));
-    pointer-events: none;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
-  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
-   * buttons/badges can remove the automatic brightness adjustment on interactions
-   * and program their own. */
-  .no-default-hover-elevate {}
+  /* Interaction elevation system — consumed by ui/button.tsx and ui/badge.tsx */
+  .no-default-hover-elevate {
+  }
 
-  .no-default-active-elevate {}
+  .no-default-active-elevate {
+  }
 
-
-  /**
-   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
-   * This way they can stack/compound. Both will overlap the parent's borders!
-   * So borders will be automatically adjusted both on toggle, and hover/active,
-   * and they will be compounded.
-   */
   .toggle-elevate::before,
   .toggle-elevate-2::before {
     content: "";
     pointer-events: none;
     position: absolute;
     inset: 0px;
-    /*border-radius: inherit;   match rounded corners */
     border-radius: inherit;
     z-index: -1;
-    /* sits behind content but above backdrop */
   }
 
   .toggle-elevate.toggle-elevated::before {
     background-color: var(--elevate-2);
   }
 
-  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
   .border.toggle-elevate::before {
     inset: -1px;
   }
 
-  /* Does not work on elements with overflow:hidden! */
   .hover-elevate:not(.no-default-hover-elevate),
   .active-elevate:not(.no-default-active-elevate),
   .hover-elevate-2:not(.no-default-hover-elevate),
@@ -318,10 +519,8 @@
     pointer-events: none;
     position: absolute;
     inset: 0px;
-    /*border-radius: inherit;   match rounded corners */
     border-radius: inherit;
     z-index: 999;
-    /* sits in front of content */
   }
 
   .hover-elevate:hover:not(.no-default-hover-elevate)::after,
@@ -334,50 +533,10 @@
     background-color: var(--elevate-2);
   }
 
-  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
   .border.active-elevate:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
-  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
-  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after {
     inset: -1px;
   }
-}
-
-/* Animated decorative blobs used in hero backgrounds */
-@keyframes blob {
-  0% {
-    transform: translateY(0px) scale(1);
-  }
-
-  33% {
-    transform: translateY(-12px) scale(1.05);
-  }
-
-  66% {
-    transform: translateY(6px) scale(0.95);
-  }
-
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-}
-
-.animate-blob {
-  animation: blob 8s ease-in-out infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.aspect-ratio-16-9 {
-  position: relative;
-  padding-top: 56.25%; /* 9 / 16 = 0.5625 */
-}
-
-.aspect-ratio-16-9 .react-player {
-  position: absolute;
-  top: 0;
-  left: 0;
 }
