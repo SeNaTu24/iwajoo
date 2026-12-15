@@ -38,16 +38,24 @@ const LEGAL_LINKS = [
 ];
 
 /**
- * Dark closing band. Five columns: identity, the primary nav, participation,
- * legal, and the newsletter. No destination appears twice, and this is the only
- * newsletter signup on the site.
+ * Dark closing band.
+ *
+ * Two columns on small screens: the identity block and the newsletter span the
+ * full width, Company holds the first column, and Get involved and Legal share
+ * the second as a stack. Without that stack the three link groups would leave
+ * an empty cell beside Legal. At lg the wrapper becomes display:contents, so
+ * its two groups return to the parent grid as their own columns and the footer
+ * opens out into five: identity, Company, Get involved, Legal, newsletter.
+ *
+ * No destination appears twice, and this is the only newsletter signup on the
+ * site.
  */
 export function SiteFooter() {
   return (
     <footer className="bg-footer text-footer-foreground">
       <div className="mx-auto w-full max-w-wide px-5 pb-8 pt-14 md:px-6 md:pt-20 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.7fr_1.4fr] lg:gap-10">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-10 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.7fr_1.4fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
             <img
               src="/iwajoo_logo-trimmed.png"
               alt={SITE_NAME}
@@ -95,47 +103,50 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Get involved">
-            <Meta className="text-footer-foreground">Get involved</Meta>
-            <ul className="mt-4 space-y-3">
-              {INVOLVED_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
+          {/* Stacked on small screens, separate grid columns from lg up. */}
+          <div className="grid gap-8 lg:contents">
+            <nav aria-label="Get involved">
+              <Meta className="text-footer-foreground">Get involved</Meta>
+              <ul className="mt-4 space-y-3">
+                {INVOLVED_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-footer-muted transition-colors hover:text-footer-foreground"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="text-sm text-footer-muted transition-colors hover:text-footer-foreground"
                   >
-                    {item.label}
-                  </Link>
+                    {CONTACT_EMAIL}
+                  </a>
                 </li>
-              ))}
-              <li>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-sm text-footer-muted transition-colors hover:text-footer-foreground"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
-            </ul>
-          </nav>
+              </ul>
+            </nav>
 
-          <nav aria-label="Legal">
-            <Meta className="text-footer-foreground">Legal</Meta>
-            <ul className="mt-4 space-y-3">
-              {LEGAL_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-footer-muted transition-colors hover:text-footer-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label="Legal">
+              <Meta className="text-footer-foreground">Legal</Meta>
+              <ul className="mt-4 space-y-3">
+                {LEGAL_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-footer-muted transition-colors hover:text-footer-foreground"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <Meta className="text-footer-foreground">Stay Informed</Meta>
             <Small className="mt-3 max-w-[34ch] text-footer-muted">
               {NEWSLETTER_BODY}
