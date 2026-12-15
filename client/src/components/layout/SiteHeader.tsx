@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 
 import { Button } from "@/components/ui/button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { NAV_ITEMS, SITE_NAME } from "@/lib/content/site";
 import { useScrolled } from "@/lib/hooks/useScrolled";
 import { cn } from "@/lib/utils";
@@ -27,7 +26,7 @@ export function SiteHeader() {
           : "border-b border-transparent bg-background",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-wide items-center justify-between gap-6 px-5 md:h-20 md:px-6 lg:px-12">
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-wide items-center justify-between gap-6 px-5 md:h-[5.5rem] md:px-6 lg:px-12">
         <Link
           href="/"
           aria-label={`${SITE_NAME} home`}
@@ -39,9 +38,9 @@ export function SiteHeader() {
           <img
             src="/iwajoo_logo-trimmed.png"
             alt=""
-            className="h-8 w-auto object-contain md:h-9 dark:brightness-0 dark:invert"
-            width={217}
-            height={71}
+            className="h-6 w-auto object-contain md:h-7"
+            width={86}
+            height={28}
           />
         </Link>
 
@@ -68,7 +67,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <Button asChild className="hidden md:inline-flex">
             <Link href="/join">Join Community</Link>
           </Button>

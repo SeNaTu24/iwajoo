@@ -38,7 +38,7 @@ export const InlineCode = createTypography("type-small", "code");
 export function ArticleBody({ html, className }: { html: string; className?: string }) {
   return (
     <div
-      className={cn("prose prose-neutral dark:prose-invert", className)}
+      className={cn("prose prose-neutral", className)}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Route, Switch, useLocation } from "wouter";
-import { ThemeProvider } from "next-themes";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import { queryClient } from "@/lib/queryClient";
@@ -26,6 +25,10 @@ import NotFound from "@/pages/not-found";
  * The shell lives outside the router so the header and footer never remount on
  * navigation. Focus moves to <main> on route change so keyboard and screen
  * reader users land on the new page rather than back at the header.
+ *
+ * The site is light-only. There is no theme provider and no theme class to
+ * toggle, so the palette cannot be switched at runtime or picked up from a
+ * previous visit's stored preference.
  *
  * Routes are imported eagerly on purpose: React.lazy here suspends on a
  * synchronous router update, which replaces the page with a loading state on
@@ -72,13 +75,11 @@ function Shell() {
 
 export default function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider delayDuration={200}>
-          <Shell />
-          <Toaster />
-        </TooltipProvider>
-      </QueryClientProvider>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider delayDuration={200}>
+        <Shell />
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }

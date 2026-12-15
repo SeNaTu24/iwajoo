@@ -121,94 +121,12 @@
   --content-narrow: 52rem;
   --measure: 68ch;
   --measure-narrow: 54ch;
-  --header-h: 4rem;
-}
-
-.dark {
-  --background: 220 16% 8%;
-  --foreground: 210 20% 96%;
-
-  --card: 220 15% 11%;
-  --card-foreground: 210 20% 96%;
-  --card-border: 220 12% 18%;
-
-  --popover: 220 15% 12%;
-  --popover-foreground: 210 20% 96%;
-  --popover-border: 220 12% 22%;
-
-  --surface-sunken: 220 14% 11%;
-
-  --footer: 220 20% 5%;
-  --footer-foreground: 210 22% 97%;
-  --footer-muted: 216 14% 60%;
-  --footer-border: 220 14% 15%;
-
-  --stage: 220 16% 14%;
-  --stage-foreground: 210 22% 97%;
-  --stage-muted: 216 14% 64%;
-  --stage-border: 220 13% 22%;
-  --stage-primary: 212 92% 72%;
-
-  --primary: 212 92% 62%;
-  --primary-foreground: 220 16% 8%;
-  --primary-border: hsl(212 92% 70%);
-
-  --accent: 214 60% 18%;
-  --accent-foreground: 212 92% 78%;
-  --accent-border: hsl(214 60% 26%);
-
-  --secondary: 220 13% 18%;
-  --secondary-foreground: 210 18% 92%;
-  --secondary-border: hsl(220 12% 26%);
-
-  --muted: 220 13% 16%;
-  --muted-foreground: 215 14% 66%;
-  --muted-border: hsl(220 12% 22%);
-
-  --destructive: 0 72% 55%;
-  --destructive-foreground: 0 0% 100%;
-  --destructive-border: hsl(0 72% 62%);
-
-  --border: 220 12% 20%;
-  --input: 220 12% 24%;
-  --ring: 212 92% 62%;
-  --button-outline: hsl(220 12% 28%);
-  --badge-outline: hsl(220 12% 26%);
-  --opaque-button-border-intensity: 9;
-
-  --chart-1: 212 92% 66%;
-  --chart-2: 217 80% 60%;
-  --chart-3: 142 76% 55%;
-  --chart-4: 38 92% 60%;
-  --chart-5: 200 80% 60%;
-
-  --sidebar: 220 14% 11%;
-  --sidebar-foreground: 210 20% 96%;
-  --sidebar-border: 220 12% 20%;
-  --sidebar-primary: 212 92% 62%;
-  --sidebar-primary-foreground: 220 16% 8%;
-  --sidebar-accent: 214 60% 18%;
-  --sidebar-accent-foreground: 212 92% 78%;
-  --sidebar-ring: 212 92% 62%;
-
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.25);
-  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.3);
-  --shadow-sm: 0px 2px 6px 0px hsl(0 0% 0% / 0.3),
-    0px 1px 2px -1px hsl(0 0% 0% / 0.25);
-  --shadow: 0px 6px 16px 0px hsl(0 0% 0% / 0.35),
-    0px 2px 6px -2px hsl(0 0% 0% / 0.25);
-  --shadow-md: 0px 10px 28px 0px hsl(0 0% 0% / 0.4);
-  --shadow-lg: 0px 18px 44px 0px hsl(0 0% 0% / 0.45);
-  --shadow-xl: 0px 28px 64px 0px hsl(0 0% 0% / 0.5);
-  --shadow-2xl: 0px 40px 90px 0px hsl(0 0% 0% / 0.55);
-
-  --elevate-1: hsl(210 20% 96% / 0.04);
-  --elevate-2: hsl(210 20% 96% / 0.09);
+  --header-h: 4.5rem;
 }
 
 @media (min-width: 768px) {
   :root {
-    --header-h: 5rem;
+    --header-h: 5.5rem;
   }
 }
 
